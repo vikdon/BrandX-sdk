@@ -4,9 +4,13 @@
 
 Read and write [BRANDX 1.0](https://github.com/vikdon/BrandX/blob/v1.0.0/spec/core.md) packages in PHP. The library uses DOM, JSON and zlib. It has no third-party PHP runtime dependencies. The schemas and all 25 extension profiles ship with the library.
 
-## Use the standalone folder
+## Install from [Packagist](https://packagist.org/packages/vikdon/brandx)
 
-Keep the entire `php/` folder together. This example assumes that the script is in the repository root.
+```sh
+composer require vikdon/brandx
+```
+
+The [PHP distribution](https://github.com/vikdon/BrandX-php) packages this library for Composer. Download the [BRANDX Core Kit](https://raw.githubusercontent.com/vikdon/BrandX-kits/v1.0.0/examples/brandx.brandx) as `brandx.brandx` beside the script in your application root.
 
 ```php
 <?php
@@ -14,16 +18,20 @@ declare(strict_types=1);
 
 use Vikdon\BrandX\Kit;
 
-require __DIR__ . '/php/autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
-$kit = Kit::load(__DIR__ . '/fixtures/brandx.brandx');
+$kit = Kit::load(__DIR__ . '/brandx.brandx');
 echo $kit->brand()->name, PHP_EOL;             // BRANDX
 echo $kit->color('primary')->hex, PHP_EOL;     // #FF601F
 echo $kit->font('heading')->weight, PHP_EOL;   // 700
 $mark = $kit->logo();                          // Original SVG bytes
 ```
 
-## Use Composer
+## Develop from a source checkout
+
+For standalone use, keep the `php/` directory intact and load `php/autoload.php` from the repository root. The included sample resides at `fixtures/brandx.brandx`.
+
+### Local Composer repository
 
 With a local checkout next to your app, merge these keys into your application's `composer.json`. Adjust the relative path if necessary. Pin the checkout to the matching release before assigning its version.
 
@@ -43,7 +51,7 @@ With a local checkout next to your app, merge these keys into your application's
 }
 ```
 
-Run `composer update vikdon/brandx` in an existing project with a lock file, or `composer install` for a new project. Load `vendor/autoload.php` in that application. This works from a local checkout without a Packagist release.
+Run `composer update vikdon/brandx` in an existing project with a lock file, or `composer install` for a new project. Load `vendor/autoload.php` in that application.
 
 ## Create and edit
 

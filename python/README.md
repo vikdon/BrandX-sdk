@@ -2,20 +2,20 @@
 
 Read, validate, edit and write [BRANDX 1.0](https://github.com/vikdon/BrandX/blob/v1.0.0/spec/core.md) kits offline. The `vikdon-brandx` distribution provides the `brandx` module for Python 3.10 and later. Its only direct runtime dependency is `jsonschema`. The wheel includes all three schemas.
 
-## Install from source
-
-From the repository root, run the following command in your virtual environment.
+## Install from [PyPI](https://pypi.org/project/vikdon-brandx/)
 
 ```sh
-python -m pip install ./python
+python -m pip install vikdon-brandx
 ```
 
 ## Read a kit
 
+Download the [BRANDX Core Kit](https://raw.githubusercontent.com/vikdon/BrandX-kits/v1.0.0/examples/brandx.brandx) as `brandx.brandx` in your working directory.
+
 ```python
 from brandx import Kit
 
-kit = Kit.load("fixtures/brandx.brandx")
+kit = Kit.load("brandx.brandx")
 print(kit.brand["name"])                 # BRANDX
 print(kit.color("primary")["hex"])        # #FF601F
 print(kit.font("heading")["weight"])     # 700
@@ -69,9 +69,10 @@ Asset inspection covers format signatures and the static SVG and LUT profiles. Y
 
 ## Test
 
-After installation, run the suite from the repository root.
+From the root of a [source checkout](https://github.com/vikdon/BrandX-sdk), install and test the local package in a fresh virtual environment.
 
 ```sh
+python -m pip install ./python
 python -m unittest discover -s python/tests -v
 ```
 

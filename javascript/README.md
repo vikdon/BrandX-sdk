@@ -7,23 +7,19 @@ module works in both environments. It includes TypeScript declarations, the
 three validation schemas, all 25 catalog modules and a reader for the 13
 supported design token types. There are no package dependencies.
 
-## Use the local package
-
-From a Node.js application, install the `javascript` folder of your checkout.
+## Install from [npm](https://www.npmjs.com/package/@vikdon/brandx)
 
 ```sh
-npm install /path/to/BrandX-sdk/javascript
+npm install @vikdon/brandx
 ```
 
-To run the example directly from this repository, start in the `javascript`
-directory. Save the snippet in a file ending in `.mjs` there and run it with
-Node. The package can import itself by name.
+Download the [BRANDX Core Kit](https://raw.githubusercontent.com/vikdon/BrandX-kits/v1.0.0/examples/brandx.brandx) as `brandx.brandx`. Save the example as `preview.mjs` in the same directory and run `node preview.mjs` there. It writes a new file and refuses to overwrite an existing one.
 
 ```js
 import { readFile, writeFile } from 'node:fs/promises';
 import { Kit } from '@vikdon/brandx';
 
-const kit = await Kit.fromBytes(await readFile('../fixtures/brandx.brandx'));
+const kit = await Kit.fromBytes(await readFile('brandx.brandx'));
 console.log(kit.brand.name);             // BRANDX
 console.log(kit.color('primary').hex);   // #FF601F
 console.log(kit.font('body').weight);    // 400
@@ -37,7 +33,7 @@ await writeFile('preview.brandx', updated.toBytes(), { flag: 'wx' });
 
 ## Read a local file in the browser
 
-Serve `index.js` and `src/` together under `/brandx/` on your origin. The
+Serve `index.js` and `src/` from `node_modules/@vikdon/brandx/` together under `/brandx/` on your origin. The
 example reads a file chosen by the visitor. The SDK makes no network requests
 for schemas, linked resources or kit contents. The browser needs ES modules,
 `structuredClone`, and for compressed files, `DecompressionStream('deflate-raw')`.
@@ -112,7 +108,7 @@ environments and use a worker for large files in a browser.
 
 ## Tests
 
-Run `npm test` from the repository's `javascript` directory. The tests read the
+For local development, install the `javascript` directory from a [source checkout](https://github.com/vikdon/BrandX-sdk) with `npm install /path/to/BrandX-sdk/javascript`. Run `npm test` from the repository's `javascript` directory. The tests read the
 shared `../fixtures/` files and require no dependency install.
 
 [Format specification](https://github.com/vikdon/BrandX/blob/v1.0.0/spec/core.md) · [MIT license](LICENSE)

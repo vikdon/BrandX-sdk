@@ -6,19 +6,56 @@ Read a brand kit, resolve its design tokens, inspect usage rules and write a new
 
 [Specification](https://github.com/vikdon/BrandX/tree/v1.0.0/spec) · [Kit collection](https://github.com/vikdon/BrandX-kits) · [Web editor](https://brandx.vikdon.com/editor/) · [Release history](CHANGELOG.md)
 
-## Choose a language
+## Install an SDK
 
-| SDK | Runtime | Local package |
+| Language | Package | Install in your application |
 | --- | --- | --- |
-| [PHP](php/README.md) | 64-bit PHP 8.2+ with DOM, JSON and zlib | `vikdon/brandx` via a Composer path repository or `php/autoload.php` |
-| [JavaScript](javascript/README.md) | Node.js 22+ or modern browsers | `@vikdon/brandx` as ES modules with TypeScript declarations |
-| [Python](python/README.md) | Python 3.10+ and jsonschema 4.18 to 4.x | `vikdon-brandx`, imported as `brandx` |
+| JavaScript · Node.js 22+ | [@vikdon/brandx on npm](https://www.npmjs.com/package/@vikdon/brandx) | `npm install @vikdon/brandx` |
+| Python 3.10+ | [vikdon-brandx on PyPI](https://pypi.org/project/vikdon-brandx/) | `python -m pip install vikdon-brandx` |
+| PHP 8.2+ · 64-bit | [vikdon/brandx on Packagist](https://packagist.org/packages/vikdon/brandx) | `composer require vikdon/brandx` |
 
-Install from the checkout using the per-language instructions. Package names identify the local manifests. No registry publication is assumed.
+Choose a guide for your application.
 
-## Try it in a minute
+- [JavaScript](javascript/README.md) includes TypeScript declarations and a browser example.
+- [Python](python/README.md) exposes the `brandx` module and installs `jsonschema` as a dependency.
+- [PHP](php/README.md) requires DOM, JSON and zlib. The [PHP distribution](https://github.com/vikdon/BrandX-php) provides Composer autoloading.
 
-From the repository root, run the commands for the language you use. Each program prints the same JSON fields for the included Fold Studio example.
+## Read the same value three ways
+
+Download the [BRANDX Core Kit](https://raw.githubusercontent.com/vikdon/BrandX-kits/v1.0.0/examples/brandx.brandx) as `brandx.brandx` in your application directory. After installing your package, run the matching example from that directory. Each reads the primary color and prints `#FF601F`.
+
+**JavaScript** · save as `color.mjs`
+
+```js
+import { readFile } from 'node:fs/promises';
+import { Kit } from '@vikdon/brandx';
+
+const kit = await Kit.fromBytes(await readFile('brandx.brandx'));
+console.log(kit.color('primary').hex);
+```
+
+**Python** · save as `color.py`
+
+```python
+from brandx import Kit
+
+kit = Kit.load("brandx.brandx")
+print(kit.color("primary")["hex"])
+```
+
+**PHP** · save as `color.php`
+
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+$kit = Vikdon\BrandX\Kit::load(__DIR__ . '/brandx.brandx');
+echo $kit->color('primary')->hex, PHP_EOL;
+```
+
+## Generate a JSON brief from source
+
+From the root of a [source checkout](https://github.com/vikdon/BrandX-sdk), run the commands for the language you use. Each program prints the same JSON fields for the included Fold Studio example.
 
 ```sh
 php examples/brief.php
@@ -36,39 +73,6 @@ python examples/brief.py
 Pass a local kit path as the first argument to try another identity. For example, run `node examples/brief.mjs fixtures/brandx.brandx`. To work with the automotive campaign, download [Avenor Motors](https://raw.githubusercontent.com/vikdon/BrandX-kits/main/examples/avenor.brandx) and pass its local path.
 
 The [examples](examples/) select colors, font bindings, logo references and available rules from Guidelines, Generative AI and Brand Compliance. They only print JSON. Review the data and rights before sharing a brief with a contractor or an AI service.
-
-## Read the same value three ways
-
-The included [BRANDX Core Kit](fixtures/brandx.brandx) binds the `primary` color role to the orange in the project mark. All three examples return `#FF601F`.
-
-**PHP** · from a file in the repository root
-
-```php
-<?php
-require __DIR__ . '/php/autoload.php';
-
-$kit = Vikdon\BrandX\Kit::load(__DIR__ . '/fixtures/brandx.brandx');
-echo $kit->color('primary')->hex;
-```
-
-**JavaScript** · from an ES module in the repository root
-
-```js
-import { readFile } from 'node:fs/promises';
-import { Kit } from './javascript/index.js';
-
-const kit = await Kit.fromBytes(await readFile('fixtures/brandx.brandx'));
-console.log(kit.color('primary').hex);
-```
-
-**Python** · after local installation
-
-```python
-from brandx import Kit
-
-kit = Kit.load("fixtures/brandx.brandx")
-print(kit.color("primary")["hex"])
-```
 
 ## Common operations
 
