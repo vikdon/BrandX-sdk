@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BRANDX 1.0 package manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "formatVersion", "parts", "extensions"],
+  "properties": {
+    "format": { "const": "BRANDX" },
+    "formatVersion": { "const": "1.0" },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1020,
+      "contains": { "properties": { "path": { "const": "core.json" } } },
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "mediaType"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 240,
+            "pattern": "^(core\\.json|tokens/[a-z][a-z0-9-]*\\.tokens\\.json|extensions/[a-z][a-z0-9-]*\\.json|assets/[A-Za-z0-9][A-Za-z0-9._/-]*)(?![\\s\\S])"
+          },
+          "mediaType": {
+            "type": "string",
+            "maxLength": 127,
+            "pattern": "^[a-z][a-z0-9.-]*/[a-z0-9][a-z0-9.+-]*(?![\\s\\S])"
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version", "required", "dependencies"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "version": { "$ref": "#/$defs/version" },
+          "required": { "type": "boolean" },
+          "dependencies": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 127,
+            "items": { "$ref": "#/$defs/id" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})(?![\\s\\S])"
+    }
+  }
+}

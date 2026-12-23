@@ -1,0 +1,24 @@
+{
+  "name": "@vikdon/brandx",
+  "version": "1.0.0",
+  "description": "Read, validate, edit and write BRANDX 1.0 brand kits in Node.js and the browser.",
+  "type": "module",
+  "author": "Viktor Donner",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vikdon/BrandX-sdk.git",
+    "directory": "javascript"
+  },
+  "homepage": "https://brandx.vikdon.com/",
+  "keywords": ["brandx", "brand-kit", "design-tokens", "dtcg"],
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": { "types": "./index.d.ts", "import": "./index.js" }
+  },
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts", "src/"],
+  "sideEffects": false,
+  "scripts": { "test": "node --test" }
+}

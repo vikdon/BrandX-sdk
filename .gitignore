@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+node_modules/
+vendor/
+php/composer.lock
+*.tgz
+*.whl
+.DS_Store
+Thumbs.db

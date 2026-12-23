@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vikdon-brandx"
+version = "1.0.0"
+description = "Read, validate, edit and write BRANDX 1.0 brand kits offline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Viktor Donner"}]
+dependencies = ["jsonschema>=4.18,<5"]
+keywords = ["brandx", "brand-kits", "design-tokens", "dtcg"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://brandx.vikdon.com/"
+Repository = "https://github.com/vikdon/BrandX-sdk"
+Issues = "https://github.com/vikdon/BrandX-sdk/issues"
+Specification = "https://github.com/vikdon/BrandX/blob/v1.0.0/spec/core.md"
+
+[tool.setuptools]
+packages = ["brandx", "brandx.schemas"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+"brandx.schemas" = ["*.schema.json"]

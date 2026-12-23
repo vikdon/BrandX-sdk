@@ -1,0 +1,10 @@
+# Release history
+
+## 1.0.0 · 23 December 2026
+
+Initial PHP, JavaScript and Python SDKs for BRANDX 1.0.
+
+- Added local reading, validation, minimal creation, assembly from payloads, identity edits and deterministic export.
+- Added accessors for the 13 supported DTCG token types, assets, logo roles, typography and 25 extension profiles.
+- Preserved unknown optional payloads and blocked edits when their references cannot be verified.
+- Included shared fixtures, three JSON handoff examples, TypeScript declarations and cross-language tests.

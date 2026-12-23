@@ -1,0 +1,22 @@
+{
+    "name": "vikdon/brandx",
+    "description": "Read, validate, edit and write BRANDX 1.0 brand kits in PHP.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://brandx.vikdon.com/",
+    "keywords": ["brandx", "brand-kit", "design-tokens", "dtcg"],
+    "authors": [{"name": "Viktor Donner"}],
+    "support": {
+        "issues": "https://github.com/vikdon/BrandX-sdk/issues",
+        "source": "https://github.com/vikdon/BrandX-sdk/tree/main/php"
+    },
+    "require": {
+        "php": "^8.2",
+        "php-64bit": "*",
+        "ext-dom": "*",
+        "ext-json": "*",
+        "ext-zlib": "*"
+    },
+    "autoload": {"psr-4": {"Vikdon\\BrandX\\": "src/"}},
+    "scripts": {"test": "@php tests/run.php"}
+}

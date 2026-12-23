@@ -1,0 +1,48 @@
+name: Test SDK
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  interoperability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.2', node: '22', python: '3.10' }
+          - { php: '8.4', node: '24', python: '3.12' }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, json, zlib
+          coverage: none
+          tools: composer:v2
+      - name: PHP
+        run: |
+          composer validate --strict --working-dir=php
+          php php/tests/run.php
+      - name: JavaScript
+        working-directory: javascript
+        run: |
+          npm test
+          npm pack --dry-run
+      - name: Python
+        run: |
+          python -m pip install ./python
+          python -m unittest discover -s python/tests -v
+      - name: Read and edit each other's output
+        run: python tests/interop.py

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BRANDX 1.0 core brand data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["brand", "metadata"],
+  "properties": {
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "revision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "revision": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author", "modified"],
+      "properties": {
+        "author": { "$ref": "#/$defs/text" },
+        "modified": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 1019,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "source", "rights"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "path": { "type": "string", "maxLength": 240, "pattern": "^assets/[A-Za-z0-9][A-Za-z0-9._/-]*(?![\\s\\S])" },
+          "source": { "$ref": "#/$defs/text" },
+          "rights": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["holder", "license"],
+            "properties": {
+              "holder": { "$ref": "#/$defs/text" },
+              "license": { "$ref": "#/$defs/text" },
+              "restrictions": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    },
+    "logos": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "asset"],
+        "properties": {
+          "role": { "$ref": "#/$defs/id" },
+          "asset": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "colors": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "token"],
+        "properties": {
+          "role": { "$ref": "#/$defs/id" },
+          "token": { "$ref": "#/$defs/token" }
+        }
+      }
+    },
+    "fonts": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "family"],
+        "properties": {
+          "role": { "$ref": "#/$defs/id" },
+          "family": { "$ref": "#/$defs/token" },
+          "weight": { "$ref": "#/$defs/token" },
+          "asset": { "$ref": "#/$defs/id" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "maxLength": 4096, "pattern": "\\S" },
+    "id": { "type": "string", "maxLength": 64, "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(?![\\s\\S])" },
+    "token": {
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "^tokens/[a-z][a-z0-9-]*\\.tokens\\.json#[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*(?![\\s\\S])"
+    }
+  }
+}
