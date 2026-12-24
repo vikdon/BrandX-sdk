@@ -31,9 +31,25 @@ final class Kit
         if (str_contains($path, "\0") || str_contains($path, '://') || !is_file($path)) {
             throw new RuntimeException('Expected a local kit file');
         }
-        $bytes = @file_get_contents($path, false, null, 0, Package::MAX_BYTES + 1);
-        if ($bytes === false) {
+        $file = @fopen($path, 'rb');
+        if ($file === false) {
             throw new RuntimeException('Cannot read the kit file');
+        }
+        try {
+            if ((fstat($file)['size'] ?? 0) > Package::MAX_BYTES) {
+                throw new InvalidArgumentException('Invalid ZIP size');
+            }
+            // Read in blocks. One read with a length limit reserves the whole limit at once.
+            $bytes = '';
+            while (!feof($file) && strlen($bytes) <= Package::MAX_BYTES) {
+                $block = @fread($file, 1048576);
+                if ($block === false) {
+                    throw new RuntimeException('Cannot read the kit file');
+                }
+                $bytes .= $block;
+            }
+        } finally {
+            fclose($file);
         }
         return self::fromBytes($bytes);
     }

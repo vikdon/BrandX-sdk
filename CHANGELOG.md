@@ -1,5 +1,10 @@
 # Release history
 
+## Unreleased
+
+- PHP: `Kit::load` reads the file in blocks. It reserved 260 MiB for every kit and failed with the default memory limit of 128 MB.
+- PHP: the tests run with that limit.
+
 ## 1.0.0 · 23 December 2026
 
 Initial PHP, JavaScript and Python SDKs for BRANDX 1.0.

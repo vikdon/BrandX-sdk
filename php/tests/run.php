@@ -6,6 +6,8 @@ use Vikdon\BrandX\Kit;
 require dirname(__DIR__) . '/autoload.php';
 
 const FIX = __DIR__ . '/../../fixtures/';
+// The default of PHP. Some test environments remove the limit and hide a memory problem.
+ini_set('memory_limit', '128M');
 $passed = 0;
 function check(bool $value, string $test): void
 {
@@ -76,6 +78,22 @@ rejects(fn() => Kit::fromParts($base + ['assets/../file.json'=>'{}']), 'invalid 
 rejects(fn() => Kit::fromBytes($bytes . 'x'), 'trailing byte');
 rejects(fn() => Kit::fromBytes(str_replace('DM Sans', 'DM Sand', $bytes)), 'corrupted payload');
 rejects(fn() => Kit::load(FIX . 'unsupported-required.brandx'), 'required unknown extension');
+check(Kit::load(FIX . 'brandx.brandx')->toBytes() === $bytes, 'load keeps every byte');
+// Longer than one read block, and larger than the format allows. The second file is sparse.
+$temporary = tempnam(sys_get_temp_dir(), 'brandx');
+try {
+    $long = payloads($kit);
+    $long['assets/dm-mono-regular.woff2'] .= random_bytes(3000000);
+    $written = Kit::fromParts($long)->toBytes();
+    file_put_contents($temporary, $written);
+    check(strlen($written) > 2 * 1048576 && Kit::load($temporary)->toBytes() === $written, 'load several blocks');
+    $file = fopen($temporary, 'wb');
+    ftruncate($file, 260 * 1048576 + 1);
+    fclose($file);
+    rejects(fn() => Kit::load($temporary), 'file above the size limit');
+} finally {
+    unlink($temporary);
+}
 $future = file_get_contents(FIX . 'unsupported-required.brandx');
 $raw = Vikdon\BrandX\Internal\Package::read($future);
 $manifest = json_decode($raw['manifest.json']);
