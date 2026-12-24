@@ -1,6 +1,6 @@
 # BRANDX for PHP
 
-**vikdon/brandx 1.0.0** · PHP 8.2+ (64-bit) · Viktor Donner
+**vikdon/brandx 1.0.1** · PHP 8.2+ (64-bit) · Viktor Donner
 
 Read and write [BRANDX 1.0](https://github.com/vikdon/BrandX/blob/v1.0.0/spec/core.md) packages in PHP. The library uses DOM, JSON and zlib. It has no third-party PHP runtime dependencies. The schemas and all 25 extension profiles ship with the library.
 
@@ -43,11 +43,11 @@ With a local checkout next to your app, merge these keys into your application's
       "url": "../BrandX-sdk/php",
       "options": {
         "symlink": false,
-        "versions": {"vikdon/brandx": "1.0.0"}
+        "versions": {"vikdon/brandx": "1.0.1"}
       }
     }
   ],
-  "require": {"vikdon/brandx": "1.0.0"}
+  "require": {"vikdon/brandx": "1.0.1"}
 }
 ```
 

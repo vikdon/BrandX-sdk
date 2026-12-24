@@ -1,6 +1,8 @@
 # Release history
 
-## Unreleased
+## 1.0.1 · 24 December 2026
+
+PHP only. The JavaScript and Python packages stay at 1.0.0 and are unchanged.
 
 - PHP: `Kit::load` reads the file in blocks. It reserved 260 MiB for every kit and failed with the default memory limit of 128 MB.
 - PHP: the tests run with that limit.

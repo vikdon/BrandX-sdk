@@ -1,6 +1,6 @@
 # BRANDX SDK
 
-**1.0.0** · BRANDX format 1.0 · 23 December 2026 · Viktor Donner
+**PHP 1.0.1 · JavaScript and Python 1.0.0** · BRANDX format 1.0 · 24 December 2026 · Viktor Donner
 
 Read a brand kit, resolve its design tokens, inspect usage rules and write a new revision. Each SDK works independently and validates the package before exposing its contents. No account, external schema service or AI provider is required.
 
